@@ -1,0 +1,36 @@
+[project]
+name = "github-project-convert-docs"
+version = "0.1.0"
+description = "Turn a public GitHub repository into a PDF and one JPG per page."
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.29,<1.0",
+    "pydantic-settings>=2.16,<3",
+    "nh3>=0.3,<1.0",
+    "playwright>=1.65,<2",
+    "pypdfium2>=5.15,<6",
+    "pillow>=13.0,<14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2,<10",
+    "ruff>=0.17,<1.0",
+    "mypy>=2.4,<3",
+]
+
+[build-system]
+requires = ["setuptools>=84,<85"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+py-modules = ["main"]
+
+[tool.ruff]
+# Ruff formats code blocks in Markdown by default; the documents are not Python sources.
+extend-exclude = ["*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+addopts = "--import-mode=importlib"
