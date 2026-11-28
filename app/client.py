@@ -27,7 +27,7 @@ class GitHubError(Exception):
 
 
 class NotFound(GitHubError):
-    """A 404 from api.github.com: absent, per FR-FAIL-01 and FR-FAIL-06."""
+    """A 404 or 451 from api.github.com: absent, per FR-FAIL-01 and FR-FAIL-06."""
 
 
 class RateLimited(GitHubError):
@@ -76,6 +76,11 @@ class GitHubClient:
             cookies=CookieJar(policy=DefaultCookiePolicy(allowed_domains=[])),
             transport=transport,
         )
+
+    @property
+    def has_token(self) -> bool:
+        """Whether a GITHUB_TOKEN is set, without exposing its value."""
+        return self._token is not None
 
     def get_json(
         self,
@@ -215,7 +220,7 @@ def _raise_for_status(response: httpx.Response) -> None:
         raise TokenRejected("token rejected")
     if status in (401, 403):
         raise Refused("request refused")
-    if status == 404 and response.request.url.host in API_HOSTS:
+    if status in (404, 451) and response.request.url.host in API_HOSTS:
         raise NotFound("not found")
     if status >= 500:
         raise Unreachable(f"server error {status}")
