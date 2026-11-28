@@ -28,15 +28,51 @@ Anyone who wants to improve GitHub Project Convert Docs, by fixing a bug, improv
    cd github-project-convert-docs
    ```
 
-2. Create the environment with Python 3.13, install the locked dependencies, and download Chromium once:
+2. Create the environment with Python 3.13, activate it, install the locked dependencies, and download Chromium once. Pick the route that matches your Python 3.13, as the [README](README.md#setup) describes:
+
+   Route A, the python.org installer on Windows, where `py -0` lists `-V:3.13`:
 
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate          # Windows Git Bash: source .venv/Scripts/activate
+   py -3.13 -m venv .venv
+   ```
+
+   Route B, any other Python 3.13 on the PATH, such as one installed by uv or a Linux package:
+
+   ```bash
+   python3.13 -m venv .venv
+   ```
+
+   On Linux, install Python 3.13 and its venv module before this step, as the [README](README.md#setup) describes.
+
+   Activate the environment with the line for your shell:
+
+   Linux:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+   Git Bash on Windows:
+
+   ```bash
+   source .venv/Scripts/activate
+   ```
+
+   PowerShell:
+
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
+
+   Check the interpreter with `python --version`. It must print Python 3.13 or newer.
+
+   ```bash
    pip install -r requirements.lock
    pip install -e . --no-deps
    playwright install chromium
    ```
+
+   On Linux, also install the font packages and make Chromium's sandbox start, as the [README](README.md#setup) describes.
 
 3. The token is optional. To include packages, copy `.env.example` to `.env` and set `GITHUB_TOKEN` to a classic token with only `read:packages` and an expiry date. **Never commit `.env`.**
 4. Run the checks and tests to confirm the setup:
