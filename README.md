@@ -18,52 +18,64 @@ GitHub Project Convert Docs turns the link of a public GitHub repository into **
 
 ## Setup
 
-Steps 1 and 2 run once per machine. A returning reader activates `.venv` and starts at step 3.
+Setup runs once per machine: follow [Windows](#windows) or [Linux](#linux), then [check the install](#check-the-install). A returning reader activates the environment and starts at [Usage](#usage).
 
-**1. Environment.** Create a `.venv` with Python 3.13, the version the project is tested on. Activate it, install the locked dependencies, and download Chromium once.
+Each platform has two routes, a `venv` or a conda environment. Pick one. Both use Python 3.13, the version the project is tested on. First, clone the repository.
 
 ```bash
 git clone https://github.com/rahfianugerah/github-project-convert-docs.git
 cd github-project-convert-docs
 ```
 
-Pick the route that matches your Python 3.13.
+### Windows
 
-**Route A: the python.org installer on Windows.** Run `py -0`. If it lists `-V:3.13`, run this command.
+Supported on Windows 11. Run the commands in PowerShell.
 
-```bash
-py -3.13 -m venv .venv
-```
-
-**Route B: any other Python 3.13 on the PATH**, such as one installed by uv or a Linux package. Check it with `python3.13 --version`, which must print `Python 3.13.x`. Then run this command.
-
-```bash
-python3.13 -m venv .venv
-```
-
-**Linux needs Python 3.13 installed first.** Debian 12, Ubuntu 22.04, and Ubuntu 24.04 default to an older Python, so install Python 3.13 and its venv module before the `python3.13` command. Without them, the command fails, or the install stops with `requires a different Python`.
-
-Activate the environment with the line for your shell.
-
-Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Git Bash on Windows:
-
-```bash
-source .venv/Scripts/activate
-```
-
-PowerShell:
+**Route A: venv.** Needs Python 3.13 from the python.org installer. Run `py -0`, which must list `-V:3.13`. Then create and activate the environment.
 
 ```powershell
+py -3.13 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks the script, run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then activate again. Check the interpreter with `python --version`. It must print Python 3.13 or newer.
+If PowerShell blocks the script, run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then activate again. In Git Bash, activate with `source .venv/Scripts/activate` instead.
+
+**Route B: conda.** Needs Miniconda or Anaconda. Run the commands in the Anaconda Prompt, or in PowerShell after `conda init powershell` and a new shell.
+
+```powershell
+conda create -n github-project-convert-docs python=3.13
+conda activate github-project-convert-docs
+```
+
+On either route, check the interpreter with `python --version`, which must print Python 3.13 or newer. Then install the locked dependencies and download Chromium.
+
+```powershell
+pip install -r requirements.lock
+pip install -e . --no-deps
+playwright install chromium
+```
+
+**Without `playwright install chromium`, every run stops with `error: Chromium is not installed, run: playwright install chromium`.**
+
+### Linux
+
+Supported on Debian 12 and 13, and Ubuntu 22.04, 24.04, and 26.04. Run the commands in a shell as a normal user, never as root.
+
+**Route A: venv.** Debian 12, Ubuntu 22.04, and Ubuntu 24.04 default to an older Python, so install Python 3.13 and its venv module first. Check it with `python3.13 --version`, which must print `Python 3.13.x`. Without them, the command fails, or the install stops with `requires a different Python`. Then create and activate the environment.
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+```
+
+**Route B: conda.** Needs Miniconda or Anaconda. Conda brings its own Python 3.13, so the system Python does not matter.
+
+```bash
+conda create -n github-project-convert-docs python=3.13
+conda activate github-project-convert-docs
+```
+
+On either route, check the interpreter with `python --version`, which must print Python 3.13 or newer. Then install the locked dependencies and download Chromium.
 
 ```bash
 pip install -r requirements.lock
@@ -73,16 +85,18 @@ playwright install chromium
 
 **Without `playwright install chromium`, every run stops with `error: Chromium is not installed, run: playwright install chromium`.**
 
-**2. Linux only: fonts and libraries.** Skip this step on Windows 11. Install the font packages `fonts-noto-cjk` and `fonts-noto-color-emoji`, and the system libraries Chromium needs. Supported on Debian 12 and 13, and Ubuntu 22.04, 24.04, and 26.04. With the `.venv` active, run the two commands below. Playwright calls `sudo` itself, so the first command has no `sudo` prefix.
+**Fonts and libraries.** Install the font packages `fonts-noto-cjk` and `fonts-noto-color-emoji`, and the system libraries Chromium needs. With the environment active, run the two commands below. Playwright calls `sudo` itself, so the first command has no `sudo` prefix.
 
 ```bash
 playwright install-deps chromium
 sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
 ```
 
-**Chromium's sandbox must start on Linux.** A host that blocks it stops the run with `error: Chromium could not start with its sandbox`, and the run never retries without the sandbox. Run the CLI as a normal user, never as root, because Chromium refuses to start its sandbox as root. On Ubuntu 24.04 and later, run `sysctl -n kernel.apparmor_restrict_unprivileged_userns`. When it prints `1`, fix it with an AppArmor profile for the Chromium binary that grants `userns`, as described in the [Chromium AppArmor user namespace guide](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md) and the [Ubuntu 24.04 release notes](https://documentation.ubuntu.com/release-notes/24.04/).
+**Chromium's sandbox must start.** A host that blocks it stops the run with `error: Chromium could not start with its sandbox`, and the run never retries without the sandbox. Chromium refuses to start its sandbox as root, so never run the CLI as root. On Ubuntu 24.04 and later, run `sysctl -n kernel.apparmor_restrict_unprivileged_userns`. When it prints `1`, fix it with an AppArmor profile for the Chromium binary that grants `userns`, as described in the [Chromium AppArmor user namespace guide](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md) and the [Ubuntu 24.04 release notes](https://documentation.ubuntu.com/release-notes/24.04/).
 
-**3. Check the install.** The usage line prints and the command exits with code 0.
+### Check the Install
+
+With the environment active, run the command below. The usage line prints and the command exits with code 0.
 
 ```bash
 python main.py --help
@@ -177,7 +191,7 @@ requirements.lock        # every dependency, pinned
 
 ## Development
 
-Run every check and every test with `.venv` active.
+Run every check and every test with the environment active.
 
 ```bash
 bash scripts/test-all.sh
@@ -189,7 +203,7 @@ The script runs `ruff format --check .`, `ruff check .`, `mypy main.py app/`, an
 
 **No container.** The project ships no Dockerfile, no image, and no compose file. It runs on the host's Python and Chromium.
 
-**Release audit.** `pip-audit` runs locally against `requirements.lock` at each release, not in CI. Run `deactivate` first, so `.venv` is not active, because a `--user` install fails inside a venv. From the project root, run `python -m pip install --user pipx` and `python -m pipx ensurepath`, once. Open a new shell after `ensurepath`, change to the project root, and run `pipx run pip-audit -r requirements.lock`. The command installs `pip-audit` in its own environment, so `.venv` and `requirements.lock` never hold it. The project has no CI workflow.
+**Release audit.** `pip-audit` runs locally against `requirements.lock` at each release, not in CI. Leave the environment first, with `deactivate` for a venv or `conda deactivate` for conda, because a `--user` install fails inside a venv. From the project root, run `python -m pip install --user pipx` and `python -m pipx ensurepath`, once. Open a new shell after `ensurepath`, change to the project root, and run `pipx run pip-audit -r requirements.lock`. The command installs `pip-audit` in its own environment, so the project environment and `requirements.lock` never hold it. The project has no CI workflow.
 
 For commits, pull requests, and tests, read [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, read [SECURITY.md](SECURITY.md).
 
