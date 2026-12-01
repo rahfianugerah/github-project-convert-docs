@@ -19,7 +19,8 @@ _CSS = """
 html { font-family: "Segoe UI", "Noto Sans", "Liberation Sans", Arial, sans-serif;
   font-size: 11pt; line-height: 1.5; color: #1f2328; }
 body { margin: 0; overflow-wrap: anywhere; }
-h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.2em 0 0.5em; break-after: avoid; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 0.8em 0 0.5em; padding-top: 0.4em;
+  break-after: avoid; }
 h1 { font-size: 20pt; } h2 { font-size: 16pt; } h3 { font-size: 13.5pt; }
 h4, h5, h6 { font-size: 11.5pt; }
 a { color: #0969da; text-decoration: none; }
@@ -42,13 +43,16 @@ blockquote { padding: 0 0 0 10pt; color: #59636e; border-left: 3pt solid #d0d7de
 summary { display: block; font-weight: 600; }
 .doc-glance, .doc-section { break-before: page; }
 .doc-cover { padding-top: 40mm; }
-.doc-cover h1 { font-size: 28pt; margin: 0 0 0.4em; }
+.doc-cover h1 { font-size: 28pt; margin: 0 0 0.4em; padding-top: 0; }
 .doc-description { font-size: 14pt; }
 .doc-topic { display: inline-block; margin: 0 4pt 4pt 0; padding: 1pt 8pt;
   border-radius: 10pt; background: #ddf4ff; color: #0969da; }
 .doc-meta { color: #59636e; }
 .doc-glance th { width: 35%; }
 """
+# Part of each heading's top space is padding: a page break drops a margin but keeps
+# padding, and Chromium's tagged outline names a heading twice when its text touches the
+# top of a page.
 _STYLE_HASH = base64.b64encode(hashlib.sha256(_CSS.encode()).digest()).decode()
 # NFR-SEC-08: the first element of <head>, keyed to the one style element.
 _CSP = (

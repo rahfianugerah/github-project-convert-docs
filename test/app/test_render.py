@@ -446,6 +446,28 @@ def test_fr_md_05_long_code_line_and_wide_table_fit_the_page_width(out):
             assert left >= 0 and right <= width - right_margin + 1
 
 
+def test_fr_out_07_a_heading_that_starts_a_page_is_named_once_in_the_outline(out):
+    # Paragraphs of uneven length push some headings to the top of a page.
+    body = "".join(
+        f"<h2>Part {k}</h2><p>{'word ' * ((k * 7 % 23 + 1) * 15)}</p>"
+        for k in range(1, 31)
+    )
+    repo = repository(
+        files={"readme": doc_file("readme", "README.md", body)},
+        releases=[],
+        release_count=0,
+        packages=None,
+    )
+    html = build_html(repo, Images(FakeGitHub().client()), TODAY)
+    result = render(html, HEADER, FOOTER, out / "octo-demo", "octo-demo")
+    document = pdfium.PdfDocument(result.pdf)
+    assert any(page_text(page).startswith("Part ") for page in document)
+    parts = [
+        t for item in document.get_toc() if (t := item.get_title()).startswith("Part")
+    ]
+    assert parts == [f"Part {k}" for k in range(1, 31)]
+
+
 # FR-FAIL-09, NFR-SEC-04: Chromium missing, and the render timeout
 
 
