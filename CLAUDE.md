@@ -8,7 +8,6 @@ GitHub Project Convert Docs turns the link of a public GitHub repository into on
 - [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, and pull requests.
 - [docs/PRD.md](docs/PRD.md) for what is and is not built.
 - [docs/SRS.md](docs/SRS.md) for the numbered requirements a change cites.
-- [docs/PLAN.md](docs/PLAN.md) for the features and the decisions.
 - [SECURITY.md](SECURITY.md) for the controls a change must keep.
 
 ## Commands

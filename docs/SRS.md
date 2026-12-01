@@ -8,7 +8,7 @@ The numbered requirements GitHub Project Convert Docs must meet, each written so
 | :- | :- |
 | Derived from | [PRD.md](PRD.md), approved 2026-11-28 |
 | Date | 28 November 2026 |
-| Status | <code style="color: green">Approved</code> by the CTO on 2026-11-28 |
+| Status | <code style="color: green">Approved</code> by the owner on 2026-11-28 |
 
 ## Table of Contents
 
@@ -22,7 +22,7 @@ The numbered requirements GitHub Project Convert Docs must meet, each written so
 
 This document lists what GitHub Project Convert Docs must do, as numbered requirements. The owner approves it. Engineers cite its codes in commits, QA cites them in tests, and reviewers check a change against them.
 
-The CTO decided every open question on 2026-11-28, recorded as D1 to D16 in [PLAN.md](PLAN.md), so no requirement waits on a decision. Two checks wait on a verification, each marked <code style="color: yellow">Needs Verification</code>: Chromium's sandbox in the Linux container of NFR-PORT-01, and LinkedIn's limits in NFR-SHARE-01.
+The owner decided every open question on 2026-11-28, recorded in the Open Questions of [PRD.md](PRD.md), where DN is question N, so no requirement waits on a decision. Two checks wait on a verification, each marked <code style="color: yellow">Needs Verification</code>: Chromium's sandbox in the Linux container of NFR-PORT-01, and LinkedIn's limits in NFR-SHARE-01.
 
 ### 1.2 Scope
 
@@ -54,7 +54,6 @@ GitHub Project Convert Docs is a command-line script. Given the link of a public
 ### 1.4 References
 
 - [PRD.md](PRD.md), the problem and the non-goals
-- [PLAN.md](PLAN.md), the features, the waves, and the decisions
 - GitHub REST API, repositories: `https://docs.github.com/en/rest/repos/repos`
 - GitHub REST API, repository contents and README: `https://docs.github.com/en/rest/repos/contents`
 - GitHub REST API, licenses: `https://docs.github.com/en/rest/licenses/licenses`
@@ -106,7 +105,7 @@ flowchart LR
 | Owners who share | Run the script on their own machine | Know GitHub and can run one command in a terminal with Python 3.13. Read only the README |
 | Public readers | Read the document wherever it was posted | Need no GitHub account and no technical knowledge. Often read on a phone |
 | Contributors | Pull requests, if the repository is published | Know Python and Git |
-| CTO | Approves requirements, decides the open decisions, pushes | Knows the whole system |
+| Owner | Approves requirements, decides the open decisions, pushes | Knows the whole system |
 
 ### 2.4 Constraints
 
@@ -130,7 +129,7 @@ The external limits are in the PRD's Constraints section. Four shape the require
 
 ### 3.1 Functional Requirements
 
-Priority is `Must` or `Should`. A release is not done while any `Must` row is unmet. A status moves at each wave close: `Done` once QA passes the whole requirement, and `Partial` once QA passes the part a closed wave builds, while a later feature or the release check builds the rest, per the Acceptance column of [PLAN.md](PLAN.md). Waves 1 and 2 closed on 2026-11-28.
+Priority is `Must` or `Should`. A release is not done while any `Must` row is unmet. A status is `Done` once QA passes the whole requirement, and `Partial` once QA passes the part built so far, while a later change or the release check builds the rest.
 
 #### Command Line
 
@@ -265,7 +264,7 @@ These apply to every section rendered from GitHub's HTML: the README, the commun
 
 ### 3.2 Non-Functional Requirements
 
-NFR-SEC-01 to NFR-SEC-17 are the security-engineer's design check of 2026-11-28, word for word, and replace the twelve drafted at intake. Two changes were made in wave 1's fix round on 2026-11-28: NFR-SEC-14 and NFR-SEC-16 no longer cite a standard outside this repository, and NFR-SEC-01's check names both forms of a query holding an address. In wave 2's fix round, NFR-SEC-15 and NFR-SEC-08's check were corrected to what Chromium writes, with each goal unchanged. At the wave 2 close, NFR-SEC-04's render limit and its check were aligned with the one join on the render worker thread, with the 120 s goal unchanged.
+NFR-SEC-01 to NFR-SEC-17 come from the security design check of 2026-11-28. Later corrections changed only how a requirement is checked, never its goal: NFR-SEC-01's check names both forms of a query holding an address, NFR-SEC-15 and NFR-SEC-08's check match what Chromium writes, and NFR-SEC-04's render limit matches the one join on the render worker thread, with the 120 s goal unchanged.
 
 | Code | Category | Requirement | Priority | Status | How it is checked |
 | :- | :- | :- | :- | :- | :- |
@@ -291,13 +290,13 @@ NFR-SEC-01 to NFR-SEC-17 are the security-engineer's design check of 2026-11-28,
 | NFR-PORT-01 | Portability | The same command writes a document with the same sections and content on Windows 11, in PowerShell and in Git Bash, and on Linux, with Python 3.13 | Must | <code style="color: yellow">Partial</code> | QA runs the reference repository on Windows, and in a `python:3.13-slim` container run as a non-root user with the seccomp profile from Playwright's Docker guide, so Chromium's sandbox starts, per NFR-SEC-08 <code style="color: yellow">Needs Verification</code> |
 | NFR-PORT-02 | Portability | Setup needs Python 3.13, the README's commands, and Playwright's Chromium, downloaded once with `playwright install chromium`, per D2. On Linux, the system libraries Chromium needs and the font packages of NFR-PORT-03 are installed by the README's commands | Should | <code style="color: yellow">Partial</code> | QA follows the README in a clean Windows environment and a clean `python:3.13-slim` container |
 | NFR-PORT-03 | Portability | Text in any script never fails a run. Glyphs come from the system's fonts, and no font is bundled, per D16. Chinese, Japanese, Korean, Thai, Arabic, and emoji render with real glyphs on Windows 11, and on Linux once the font packages the README names, `fonts-noto-cjk` and `fonts-noto-color-emoji`, are installed. A character no installed font holds renders as a visible placeholder | Must | <code style="color: yellow">Planned</code> | A fixture README holding Latin, Chinese, Arabic, and emoji text, rendered on Windows and in the container with the README's font packages |
-| NFR-SHARE-01 | Sharing | The PDF has at most 300 pages, per NFR-SEC-15. A PDF over 100 MB prints one line on standard error, `warning: the PDF is over 100 MB, the most LinkedIn accepts in a document post`, and the run still succeeds | Must | <code style="color: yellow">Partial</code> | QA measures the documents of its reference repositories, and a code review finds the warning. The CTO uploads one to LinkedIn, per CTO Action 6 in PLAN <code style="color: yellow">Needs Verification</code> |
+| NFR-SHARE-01 | Sharing | The PDF has at most 300 pages, per NFR-SEC-15. A PDF over 100 MB prints one line on standard error, `warning: the PDF is over 100 MB, the most LinkedIn accepts in a document post`, and the run still succeeds | Must | <code style="color: yellow">Partial</code> | QA measures the documents of its reference repositories, and a code review finds the warning. The owner uploads one to LinkedIn <code style="color: yellow">Needs Verification</code> |
 | NFR-READ-01 | Readability | Body text is at least 11 pt on an A4 page | Should | <code style="color: green">Done</code> | QA reads the font sizes from the reference document |
 | NFR-DOC-01 | Documentation | A stranger goes from a clone to a document using only the README's commands, on Windows and on Linux | Must | <code style="color: yellow">Partial</code> | QA follows the README in a clean environment, under NFR-PORT-02 |
 | NFR-DOC-02 | Documentation | The repository root carries `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, and `CONTRIBUTING.md` | Must | <code style="color: green">Done</code> | A listing of the repository root at the release |
 | NFR-DOC-03 | Documentation | `SECURITY.md` names the supported version and a private channel for reporting a vulnerability | Must | <code style="color: green">Done</code> | A review of `SECURITY.md` |
 | NFR-DOC-04 | Documentation | `CLAUDE.md` and `AGENTS.md` are byte-identical | Must | <code style="color: green">Done</code> | A file comparison |
-| NFR-MAINT-01 | Maintainability | Every `.py` file passes `ruff format --check` and `ruff check` | Must | <code style="color: green">Done</code> | QA runs both at every wave |
+| NFR-MAINT-01 | Maintainability | Every `.py` file passes `ruff format --check` and `ruff check` | Must | <code style="color: green">Done</code> | QA runs both on every change |
 | NFR-REL-01 | Release | `pyproject.toml` holds the version, `0.1.0` for the first release, and no other file holds a version literal | Must | <code style="color: yellow">Partial</code> | A code review |
 
 ### 3.3 External Interfaces
@@ -402,7 +401,7 @@ On every page
 
 ### 3.4 Acceptance Criteria
 
-QA's reference set, named in its first report of wave 2, holds one public repository with every file, at least one release, and at least one package, and one public repository with none of them. Offline checks run against fixtures with GitHub mocked at the transport.
+QA's reference set holds one public repository with every file, at least one release, and at least one package, and one public repository with none of them. Offline checks run against fixtures with GitHub mocked at the transport.
 
 - [ ] FR-CLI-01 and FR-CLI-04: a run on the full reference repository prints both lines and exits with code 0, and the PDF and its page images exist at the printed path.
 - [ ] FR-CLI-02 and FR-CLI-03: an extra option, a positional argument, a missing `--src`, and an empty `--src` each exit with code 2 and make no request.
@@ -421,4 +420,4 @@ QA's reference set, named in its first report of wave 2, holds one public reposi
 - [ ] FR-AUTH-01 and FR-AUTH-02: the full reference repository's document with no token has every section except a checked package list; with a fake token, `Authorization` appears on requests to `api.github.com` only.
 - [ ] NFR-SEC-01 to NFR-SEC-15: every check in the table above passes.
 - [ ] NFR-SEC-16, NFR-SEC-17, NFR-PORT-01 to NFR-PORT-03, NFR-DOC-01 to NFR-DOC-04, NFR-MAINT-01, and NFR-REL-01: checked at the release regression.
-- [ ] NFR-PERF-01, NFR-PERF-02, NFR-READ-01, and NFR-SHARE-01: measured on the reference documents and recorded in QA's report. LinkedIn's display is confirmed by the CTO.
+- [ ] NFR-PERF-01, NFR-PERF-02, NFR-READ-01, and NFR-SHARE-01: measured on the reference documents and recorded in QA's report. LinkedIn's display is confirmed by the owner.

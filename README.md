@@ -183,7 +183,7 @@ app/                     # the code the command runs
   source.py              # the link check
 test/                    # pytest tests
 scripts/test-all.sh      # every check and test, in order
-docs/                    # PRD, SRS, and PLAN
+docs/                    # PRD and SRS
 pyproject.toml           # the project metadata and the direct dependencies
 requirements.lock        # every dependency, pinned
 .env.example             # the one variable's name
@@ -211,7 +211,7 @@ For commits, pull requests, and tests, read [CONTRIBUTING.md](CONTRIBUTING.md). 
 
 - **No proxy is taken from the environment.** The HTTP client sets `trust_env=False`, so a machine that reaches GitHub only through a proxy cannot run the tool.
 - **An owner with a full page of 100 packages of one type gets `Not checked` for Packages.** The note on standard error then blames the token, although one is set. The note comes from FR-PKG-03 in [docs/SRS.md](docs/SRS.md).
-- **Only the 5 newest releases are shown.** The cap is decision D9 in [docs/PLAN.md](docs/PLAN.md), so an older release is not listed.
+- **Only the 5 newest releases are shown.** The cap is open question 9 in [docs/PRD.md](docs/PRD.md#open-questions), so an older release is not listed.
 - **An image past a cap shows its alt text.** The caps are 50 images, 5 MB per image, 50 MB of images in total, 25 million pixels per image, 100 million pixels per document, and 60 s for all image downloads. Each cap keeps a run bounded, as NFR-SEC-04, NFR-SEC-05, and NFR-SEC-09 in [docs/SRS.md](docs/SRS.md) require.
 - **A file or release note over 1 MB is shown as a link.** Its section reads `This file is too large to include. Read it on GitHub:` and then the link, so the text is not rendered. The limit is NFR-SEC-05 in [docs/SRS.md](docs/SRS.md), with FR-MD-07 for the link.
 - **Without a token, GitHub's limit of 60 requests an hour allows about three runs.** GitHub allows 60 unauthenticated requests an hour from one IP address, and a run sends at most 20 of them, per NFR-PERF-02 in [docs/SRS.md](docs/SRS.md).

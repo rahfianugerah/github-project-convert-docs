@@ -8,7 +8,7 @@ GitHub Project Convert Docs turns the link of a public GitHub repository into on
 | :- | :- |
 | Owner | rahfianugerah |
 | Date | 28 November 2026 |
-| Status | <code style="color: green">Approved</code> by the CTO on 2026-11-28 |
+| Status | <code style="color: green">Approved</code> by the owner on 2026-11-28 |
 | Goal | An owner who shares a public GitHub repository turns its link into one document that anyone, developer or not, reads at a glance and that posts anywhere, LinkedIn included, with one command and one flag |
 
 ## Table of Contents
@@ -39,7 +39,7 @@ The owner's own question states the problem: when a reader wants to see the proj
 | Owners who share | A developer with a public GitHub repository who wants to show it on LinkedIn or anywhere else. Comfortable running one command in a terminal, with Python 3.13 on Windows or Linux | Copy the repository link from the browser, run one command, then upload or send the file it writes |
 | Public readers | Recruiters, peers, clients, and anyone in the owner's network, developers or not, often on a phone and often without a GitHub account | Read the whole project where it was posted, without opening GitHub |
 
-The first daily user is the CTO, rahfianugerah, sharing the CTO's own repositories. Whether other owners will use it, and how many, is To be confirmed <code style="color: yellow">Needs Confirmation</code>.
+The first daily user is the owner, rahfianugerah, sharing the owner's own repositories. Whether other owners will use it, and how many, is To be confirmed <code style="color: yellow">Needs Confirmation</code>.
 
 ## What Is Built
 
@@ -77,18 +77,18 @@ The first daily user is the CTO, rahfianugerah, sharing the CTO's own repositori
 ## Success Measure
 
 - A first-time owner goes from cloning this repository to a document for a public repository using only the README's setup commands and one `python main.py --src="..."` command, on Windows and on Linux.
-- The CTO uploads one generated file to LinkedIn and it displays inside the post, every page readable on a phone.
+- The owner uploads one generated file to LinkedIn and it displays inside the post, every page readable on a phone.
 - For QA's reference repositories, each of the seven content kinds, the README, the contributing guide, the code of conduct, the license, the security policy, the releases, and the packages, is either in the document or named on its second page as `Not provided`, `None published`, or `Not checked`. None is ever silently absent.
 - A hostile test repository produces a document with no script in it, no request to a private network address, and no file written outside the output folder.
 
 ## Constraints
 
 - **GitHub is the only data source, and its API has a budget.** Without a token, GitHub's REST API answers 60 requests per hour from one IP address, so one run has to stay well inside that.
-- **Reading packages needs a token.** GitHub's packages API answers only a request carrying a classic personal access token with `read:packages`, which the system-analyst confirmed against the live API on 2026-11-28. Without one, the packages are not checked and the document says so.
-- **One flag, `--src`, is the CTO's decision.** No other choice is offered on the command line.
+- **Reading packages needs a token.** GitHub's packages API answers only a request carrying a classic personal access token with `read:packages`, confirmed against the live API on 2026-11-28. Without one, the packages are not checked and the document says so.
+- **One flag, `--src`, is the owner's decision.** No other choice is offered on the command line.
 - **The script runs locally with Python 3.13, on Windows and on Linux.** It has no frontend.
 - **Public repositories only.** The document is meant to be shared, so it holds only what anyone can already see on GitHub.
-- **The PDF has to fit what LinkedIn accepts.** For a document post that is 300 pages and 100 MB, per third-party sources, since LinkedIn's own page was not checked. The CTO confirms it with one upload <code style="color: yellow">Needs Verification</code>.
+- **The PDF has to fit what LinkedIn accepts.** For a document post that is 300 pages and 100 MB, per third-party sources, since LinkedIn's own page was not checked. The owner confirms it with one upload <code style="color: yellow">Needs Verification</code>.
 
 ## Data
 
@@ -99,23 +99,23 @@ The first daily user is the CTO, rahfianugerah, sharing the CTO's own repositori
 
 ## Open Questions
 
-The CTO decided all sixteen on 2026-11-28, each recorded as D1 to D16 in [PLAN.md](PLAN.md). One question stays open, under Users: how many owners besides the CTO will use the script.
+The owner decided all sixteen on 2026-11-28. The requirements cite question N as DN, so D9 is question 9. One question stays open, under Users: how many other owners will use the script.
 
 | No | Question | Who decides | Decided on 2026-11-28 |
 | :-: | :- | :- | :- |
-| 1 | The output format: a PDF, a set of page images, or both | The CTO, on the system-analyst's recommendation | A PDF plus one JPG per page, at 150 dpi and quality 90, in `output/<owner>-<repo>/` |
-| 2 | Whether setup may need anything beyond Python 3.13 and the project's own install, such as a system library or a downloaded browser, which the choice of rendering engine decides | The CTO, on the system-analyst's recommendation | Yes: Playwright's Chromium, downloaded once with `playwright install chromium` |
-| 3 | GitHub token: none at all, or an optional token read from the owner's environment, never from a flag | The CTO, on the system-analyst's recommendation | An optional `GITHUB_TOKEN` environment variable, never a flag, also read from the project root's gitignored `.env` |
-| 4 | What the Packages section does when GitHub will not list the packages without a token | The CTO, on the system-analyst's recommendation | The second page says `Not checked`, the section is left out, and the terminal prints one line. Checked and empty says `None published` |
-| 5 | The page size and orientation: A4 portrait, or a page shaped for a LinkedIn document post | The CTO, on the system-analyst's recommendation | A4 portrait |
-| 6 | Which hosts the README's images may come from: GitHub's own hosts only, or any public HTTPS host, which most README badges need | The CTO, on the security-engineer's and the system-analyst's recommendation | GitHub's own content hosts only. GitHub already proxies every other README image through its own image proxy |
-| 7 | The numbers the SRS proposes: request timeouts and redirects, the largest file and image read, the most images per document, the requests and run time of one run, the smallest body text, and LinkedIn's limits for a document post | The CTO, on the security-engineer's proposal at the design check for the security limits, and on the system-analyst's for the rest | The limits the security-engineer settled at the design check, and the system-analyst's 30 s run and 11 pt body text |
+| 1 | The output format: a PDF, a set of page images, or both | rahfianugerah | A PDF plus one JPG per page, at 150 dpi and quality 90, in `output/<owner>-<repo>/` |
+| 2 | Whether setup may need anything beyond Python 3.13 and the project's own install, such as a system library or a downloaded browser, which the choice of rendering engine decides | rahfianugerah | Yes: Playwright's Chromium, downloaded once with `playwright install chromium` |
+| 3 | GitHub token: none at all, or an optional token read from the owner's environment, never from a flag | rahfianugerah | An optional `GITHUB_TOKEN` environment variable, never a flag, also read from the project root's gitignored `.env` |
+| 4 | What the Packages section does when GitHub will not list the packages without a token | rahfianugerah | The second page says `Not checked`, the section is left out, and the terminal prints one line. Checked and empty says `None published` |
+| 5 | The page size and orientation: A4 portrait, or a page shaped for a LinkedIn document post | rahfianugerah | A4 portrait |
+| 6 | Which hosts the README's images may come from: GitHub's own hosts only, or any public HTTPS host, which most README badges need | rahfianugerah | GitHub's own content hosts only. GitHub already proxies every other README image through its own image proxy |
+| 7 | The numbers the SRS proposes: request timeouts and redirects, the largest file and image read, the most images per document, the requests and run time of one run, the smallest body text, and LinkedIn's limits for a document post | rahfianugerah | The limits set at the security design check, a 30 s run, and 11 pt body text |
 | 8 | Whether the License section shows only the license name, or its full text as well | rahfianugerah | GitHub's summary of the license on the second page, and the full text in the last section |
 | 9 | How many releases the document shows. Proposed: the 5 most recent | rahfianugerah | The 5 most recent |
 | 10 | Whether a contributing guide, code of conduct, or security policy inherited from the owner's `.github` repository counts as present. Proposed: only the repository's own files count | rahfianugerah | Yes: a file the repository lacks is taken from the owner's public `.github` repository and labelled `Inherited from <owner>/.github`. A license is never inherited |
 | 11 | Whether "packages" means the GitHub Packages shown on the repository page, as this PRD assumes, rather than the dependencies the code declares | rahfianugerah | GitHub Packages |
-| 12 | Whether the request's mention of "as in the PDF" refers to a reference PDF whose look the document should follow | rahfianugerah | No reference PDF exists. The layout is the system-analyst's |
-| 13 | The license of this project itself: MIT or Proprietary | rahfianugerah | MIT, the default matching the owner's public projects. The CTO can change it before any push |
+| 12 | Whether the request's mention of "as in the PDF" refers to a reference PDF whose look the document should follow | rahfianugerah | No reference PDF exists. The layout is the project's own |
+| 13 | The license of this project itself: MIT or Proprietary | rahfianugerah | MIT, the default matching the owner's public projects |
 | 14 | The contact address for Code of Conduct enforcement in this project | rahfianugerah | The maintainer, rahfianugerah, through the contact on the maintainer's GitHub profile, with no email address in the file |
-| 15 | Whether this repository will be published on GitHub, and its remote URL | rahfianugerah | Assumed `https://github.com/rahfianugerah/github-project-convert-docs`, created and pushed only on the CTO's word |
-| 16 | Whether text in scripts beyond Latin, such as Chinese, Japanese, Korean, or Arabic, has to render with real glyphs, at the cost of a much larger font bundle | The CTO, on the system-analyst's recommendation | System fonts, nothing bundled. Windows 11 has the glyphs, and the README names the Linux font packages |
+| 15 | Whether this repository will be published on GitHub, and its remote URL | rahfianugerah | Yes, at `https://github.com/rahfianugerah/github-project-convert-docs` |
+| 16 | Whether text in scripts beyond Latin, such as Chinese, Japanese, Korean, or Arabic, has to render with real glyphs, at the cost of a much larger font bundle | rahfianugerah | System fonts, nothing bundled. Windows 11 has the glyphs, and the README names the Linux font packages |

@@ -34,5 +34,5 @@ extend-exclude = ["*.md"]
 [tool.pytest.ini_options]
 testpaths = ["test"]
 addopts = "--import-mode=importlib"
-# test/fakes.py, the offline GitHub the wave 2 tests share.
+# test/fakes.py, the offline GitHub the tests share.
 pythonpath = ["test"]
