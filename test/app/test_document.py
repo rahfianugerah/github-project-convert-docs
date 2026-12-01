@@ -264,6 +264,50 @@ def test_fr_readme_01_content_headings_nest_under_the_section_heading():
     assert about.startswith("<h2>Demo</h2>")
 
 
+def section_body(kind, path, file_html, title):
+    files = {**repository().files, kind: doc_file(kind, path, file_html)}
+    return re.search(rf"<h1>{title}</h1>(.*?)</section>", html_of(files=files))[1]
+
+
+# The shape GitHub renders a Markdown heading in, after clean_html.
+GITHUB_TITLE = (
+    '<div class=""><div class="" dir="auto"><h1 dir="auto">Code of Conduct</h1>'
+    '<a href="#code-of-conduct"></a></div><h2>Our Commitment</h2><p>Be kind.</p>'
+)
+
+
+def test_a_leading_heading_that_repeats_the_section_title_is_not_printed_twice():
+    body = section_body(
+        "code_of_conduct", "CODE_OF_CONDUCT.md", GITHUB_TITLE, "Code of Conduct"
+    )
+    assert "Code of Conduct" not in text(body)
+    assert "<h3>Our Commitment</h3>" in body
+    assert "Be kind." in body
+
+
+def test_the_repeated_title_matches_across_case_and_punctuation():
+    body = section_body(
+        "security",
+        "SECURITY.md",
+        "<h1>SECURITY POLICY:</h1><p>x</p>",
+        "Security Policy",
+    )
+    assert re.sub(r"\s+", "", text(body)) == "x"
+
+
+@pytest.mark.parametrize(
+    "file_html",
+    [
+        "<h1>Contributing to demo</h1><p>x</p>",
+        "<h1>Contributing 贡献指南</h1><p>x</p>",
+        "<p>Read this first.</p><h1>Contributing</h1>",
+    ],
+)
+def test_a_heading_that_says_more_or_follows_text_is_kept(file_html):
+    body = section_body("contributing", "CONTRIBUTING.md", file_html, "Contributing")
+    assert re.search(r"<h2>Contributing( to demo| 贡献指南)?</h2>", body)
+
+
 # FR-REL-01 to FR-REL-05
 
 

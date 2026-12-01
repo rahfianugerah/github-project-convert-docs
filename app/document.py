@@ -5,7 +5,7 @@ import hashlib
 import re
 from collections.abc import Iterable
 from datetime import date
-from html import escape
+from html import escape, unescape
 from urllib.parse import quote, urlsplit
 
 from app.content import Images, clean_html
@@ -66,6 +66,10 @@ _RULES = (
     ("Limitations", "limitations"),
 )
 _HEADING = re.compile(r"<(/?)h([1-6])\b")
+# A first heading with only tags before it: GitHub wraps each heading in divs.
+_LEADING_HEADING = re.compile(
+    r"(?:\s|<(?!h[1-6]\b)[^>]*>)*(<h([1-6])\b[^>]*>(.*?)</h\2>)", re.DOTALL
+)
 
 
 def build_html(repository: Repository, images: Images, today: date) -> str:
@@ -190,7 +194,7 @@ def _file_section(
     html = clean_html(
         file.html, file.raw_base, file.blob_base, images, file.path.count("/")
     )
-    return _section(title, intro + _demote(html, 1))
+    return _section(title, intro + _demote(_drop_repeated_title(html, title), 1))
 
 
 def _releases(repository: Repository, owner: str, repo: str, images: Images) -> str:
@@ -280,6 +284,18 @@ def _link(url: str | None) -> str:
 def _demote(html: str, levels: int) -> str:
     """Move content headings below the section heading, so the outline nests, per FR-OUT-07."""
     return _HEADING.sub(lambda m: f"<{m[1]}h{min(int(m[2]) + levels, 6)}", html)
+
+
+def _drop_repeated_title(html: str, title: str) -> str:
+    """Drop a file's first heading when it only repeats the section title, so it prints once."""
+    match = _LEADING_HEADING.match(html)
+    if match and _words(match[3]) == _words(title):
+        return html[: match.start(1)] + html[match.end(1) :]
+    return html
+
+
+def _words(html: str) -> list[str]:
+    return re.findall(r"[^\W_]+", unescape(re.sub(r"<[^>]+>", "", html)).casefold())
 
 
 def _rule(key: str) -> str:
