@@ -209,6 +209,8 @@ For commits, pull requests, and tests, read [CONTRIBUTING.md](CONTRIBUTING.md). 
 
 ## Known Limitations
 
+- **A token is optional, but without one packages are not checked.** GitHub lists a repository's packages only to a classic token with `read:packages`, so a run without `GITHUB_TOKEN` shows `Not checked` for Packages. Every other section works without a token.
+- **Only Python 3.13 is tested.** A newer Python installs the locked dependencies and runs the tool, but the test suite checks for 3.13 and fails its version test on any other version.
 - **No proxy is taken from the environment.** The HTTP client sets `trust_env=False`, so a machine that reaches GitHub only through a proxy cannot run the tool.
 - **An owner with a full page of 100 packages of one type gets `Not checked` for Packages.** The note on standard error then blames the token, although one is set. The note comes from FR-PKG-03 in [docs/SRS.md](docs/SRS.md).
 - **Only the 5 newest releases are shown.** The cap is open question 9 in [docs/PRD.md](docs/PRD.md#open-questions), so an older release is not listed.
