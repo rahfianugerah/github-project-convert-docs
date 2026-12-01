@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="GitHub Project Convert Docs logo" width="128">
+</p>
+
 # GitHub Project Convert Docs
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
@@ -170,6 +174,7 @@ The run reads public data only, from GitHub's REST API at `https://api.github.co
 ## Project Structure
 
 ```text
+assets/logo.png          # the project logo
 main.py                  # the one command
 app/                     # the code the command runs
   client.py              # guarded GitHub access: the one path every request takes
