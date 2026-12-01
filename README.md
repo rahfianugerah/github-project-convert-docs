@@ -1,11 +1,11 @@
-<p align="center">
-  <img src="assets/logo.png" alt="GitHub Project Convert Docs logo" width="128">
-</p>
-
 # GitHub Project Convert Docs
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-750014)
+
+<p align="center">
+  <img src="assets/logo.png" alt="GitHub Project Convert Docs logo" width="120">
+</p>
 
 GitHub Project Convert Docs turns the link of a public GitHub repository into **one PDF, with one JPG per page, that a reader opens without GitHub**. It exists because a shared project is only a link today, and a link shows a reader nothing until they click it and find their own way around GitHub.
 
